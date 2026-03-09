@@ -1,5 +1,5 @@
 import Home from "./sections/Home";
-const HomePage = () => {
+const AdminHome = () => {
   return (
     <>
       <Home />
@@ -7,4 +7,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default AdminHome;

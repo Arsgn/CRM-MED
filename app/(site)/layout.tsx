@@ -1,9 +1,12 @@
 import LayoutSite from "@/components/layout/LayoutSite";
+import { FC, ReactNode } from "react";
 
-export default function SiteLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <LayoutSite>{children}</LayoutSite>;
+interface ILayoutProps {
+  children: ReactNode;
 }
+
+const Layout: FC<ILayoutProps> = ({ children }) => {
+  return <LayoutSite>{children}</LayoutSite>;
+};
+
+export default Layout;
