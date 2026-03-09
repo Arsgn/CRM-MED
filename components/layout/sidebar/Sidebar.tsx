@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { User, LogOut } from "lucide-react";
+import { useSectionStore } from "@/store/useSectionStore";
 import { ISidebarLink } from "./types";
 import scss from "./Sidebar.module.scss";
 
@@ -11,22 +11,22 @@ interface ISidebarProps {
 }
 
 const Sidebar = ({ links, profileHref }: ISidebarProps) => {
-  const pathname = usePathname();
+  const { active, setActive } = useSectionStore();
 
   return (
     <aside className={scss.Sidebar}>
       <div className={scss.logo}>CRM - MED</div>
 
       <nav className={scss.nav}>
-        {links.map(({ href, label, icon: Icon }) => (
-          <Link
+        {links.map(({ href, label, icon: Icon, section }) => (
+          <button
             key={href}
-            href={href}
-            className={`${scss.link} ${pathname === href ? scss.active : ""}`}
+            onClick={() => setActive(section)}
+            className={`${scss.link} ${active === section ? scss.active : ""}`}
           >
             <Icon size={18} />
             <span>{label}</span>
-          </Link>
+          </button>
         ))}
       </nav>
 

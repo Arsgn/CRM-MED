@@ -1,16 +1,25 @@
 "use client";
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
+import { useSectionStore } from "@/store/useSectionStore";
 import ClientRecords from "./sections/ClientRecords";
 import Doctors from "./sections/Doctors";
+import { Appointments } from "./sections/Appointments";
+import { Reports } from "./sections/Reports";
+import { Price } from "./sections/Price";
+import { Calendar } from "./sections/Calendar";
 
-type DoctorSection = "clients" | "doctors";
+type Section = "clients" | "calendar" | "appointments" | "doctors" | "reports" | "price";
 
-const sections: Record<DoctorSection, ReactNode> = {
+const sections: Record<Section, ReactNode> = {
   clients: <ClientRecords />,
+  calendar: <Calendar />,
+  appointments: <Appointments />,
   doctors: <Doctors />,
+  reports: <Reports />,
+  price: <Price />,
 };
 
 export default function DoctorPage() {
-  const [active, setActive] = useState<DoctorSection>("clients");
-  return <>{sections[active]}</>;
+  const { active } = useSectionStore();
+  return <>{sections[(active as Section) || "clients"]}</>;
 }
