@@ -1,10 +1,16 @@
+"use client";
+import { ReactNode, useState } from "react";
 import ClientRecords from "./sections/ClientRecords";
-const DoctorHome = () => {
-  return (
-    <>
-      <ClientRecords />
-    </>
-  );
+import Doctors from "./sections/Doctors";
+
+type DoctorSection = "clients" | "doctors";
+
+const sections: Record<DoctorSection, ReactNode> = {
+  clients: <ClientRecords />,
+  doctors: <Doctors />,
 };
 
-export default DoctorHome;
+export default function DoctorPage() {
+  const [active, setActive] = useState<DoctorSection>("clients");
+  return <>{sections[active]}</>;
+}
