@@ -6,7 +6,7 @@ const Header: FC = () => {
   return (
     <header className={scss.Header}>
       <div className='container'>
-        <div className={scss.content}>Header</div>
+        <div className={scss.content}>footer</div>
       </div>
     </header>
   );

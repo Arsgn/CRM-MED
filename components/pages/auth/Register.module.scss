@@ -15,8 +15,14 @@
 
   h1 {
     font-size: 28px;
-    margin-bottom: 25px;
+    margin-bottom: 8px;
     font-weight: 600;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 25px;
   }
 }
 
@@ -40,35 +46,49 @@
 
     &:focus {
       outline: none;
-      border-color: #4f46e5;
-      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+      border-color: rgba(38, 124, 220, 1);
+      box-shadow: 0 0 0 2px rgba(38, 124, 220, 0.15);
     }
   }
 }
 
 .role {
   margin-top: 20px;
+
   p {
     margin-bottom: 10px;
     font-size: 14px;
+    color: #555;
   }
 
   .roleItem {
     display: flex;
-    gap: 20px;
+    align-items: center;
+    gap: 10px;
+
+    p {
+      margin-bottom: 0;
+      margin-right: 10px;
+    }
 
     button {
       width: 20px;
-      height: 18px;
+      height: 20px;
       border-radius: 50%;
       border: 2px solid rgba(38, 124, 220, 1);
       background: transparent;
       cursor: pointer;
-    }
-    button:hover {
-      background-color: rgba(38, 124, 220, 1);
+      transition: 0.2s;
+
+      &:hover {
+        background-color: rgba(38, 124, 220, 0.3);
+      }
     }
   }
+}
+
+.active {
+  background: rgba(38, 124, 220, 1) !important;
 }
 
 .registerBtn {
@@ -85,12 +105,36 @@
   transition: 0.2s;
 
   &:hover {
-    background: rgb(57, 146, 65);
+    background: rgba(38, 124, 220, 0.85);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 }
+
+.loginLink {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #555;
+
+  span {
+    color: rgba(38, 124, 220, 1);
+    cursor: pointer;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 .login_image {
   position: relative;
 }
+
 .image {
   position: absolute;
   left: 830px;
@@ -99,28 +143,30 @@
   flex-direction: column;
   align-items: center;
   gap: 20px;
+
   p {
     width: 340px;
     color: rgb(231, 220, 220);
     font-size: 14px;
     text-align: center;
   }
+
   h1 {
     color: white;
     font-size: 32px;
     font-weight: 700;
   }
+
   button {
     color: white;
     padding: 8px 50px;
     background: none;
     border: 1px solid white;
     border-radius: 15px;
+    cursor: pointer;
   }
 }
-.active {
-  background: #4f46e5;
-}
+
 .error {
   color: red;
   font-size: 14px;

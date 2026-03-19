@@ -2,7 +2,7 @@
 import { FC } from 'react';
 import scss from './Price.module.scss';
 
-export const Price: FC = () => {
+const Price: FC = () => {
     return (
         <section className={scss.Price}>
             <div className='container'>
@@ -11,3 +11,6 @@ export const Price: FC = () => {
         </section>
     );
 };
+
+
+export default Price

@@ -29,7 +29,7 @@ const Sidebar = ({ links, profileHref }: ISidebarProps) => {
           </button>
         ))}
       </nav>
-
+        
       <div className={scss.bottom}>
         <Link href={profileHref} className={scss.link}>
           <User size={18} />

@@ -1,0 +1,274 @@
+.Calendar {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    padding: 20px 24px;
+    min-width: 900px;
+    position: relative;
+}
+
+/* ─── Header ─── */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a202c;
+}
+
+.navButtons {
+    display: flex;
+    gap: 4px;
+}
+
+.navBtn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 18px;
+    color: #718096;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+
+    &:hover {
+        background: #f7fafc;
+        color: #2d3748;
+    }
+}
+
+/* ─── Grid ─── */
+.grid {
+    display: grid;
+    // 1 col for time label + 7 day columns
+    grid-template-columns: 56px repeat(7, 1fr);
+    grid-template-rows: auto;
+    border: 1px solid #e8ecf0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Corner */
+.cornerCell {
+    background: #fff;
+    border-right: 1px solid #e8ecf0;
+    border-bottom: 1px solid #e8ecf0;
+}
+
+/* Day headers */
+.dayHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 4px 8px;
+    background: #fff;
+    border-right: 1px solid #e8ecf0;
+    border-bottom: 1px solid #e8ecf0;
+
+    &:last-child {
+        border-right: none;
+    }
+}
+
+.dayNum {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a202c;
+    line-height: 1.2;
+}
+
+.dayLabel {
+    font-size: 11px;
+    color: #a0aec0;
+    margin-top: 2px;
+    text-transform: capitalize;
+}
+
+/* ─── Row ─── */
+.row {
+    display: contents;
+}
+
+/* Time label cell */
+.timeCell {
+    height: 20px; // SLOT_HEIGHT
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-right: 8px;
+    font-size: 10px;
+    color: #a0aec0;
+    background: #fff;
+    border-right: 1px solid #e8ecf0;
+    padding-top: 2px;
+    box-sizing: border-box;
+}
+
+.timeCellBold {
+    font-weight: 500;
+    color: #718096;
+}
+
+/* Day cell */
+.cell {
+    height: 20px;
+    position: relative;
+    background: #fff;
+    border-right: 1px solid #f0f4f8;
+    box-sizing: border-box;
+
+    &:last-child {
+        border-right: none;
+    }
+}
+
+.cellBorder {
+    border-top: 1px solid #e8ecf0;
+}
+
+/* ─── Appointment Card ─── */
+.card {
+    position: absolute;
+    top: 0;
+    left: 2px;
+    right: 2px;
+    z-index: 2;
+    border-radius: 8px;
+    padding: 8px 10px 6px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: filter 0.15s;
+
+    &:hover {
+        filter: brightness(0.97);
+    }
+}
+
+.card_green {
+    background: #e6f7ef;
+    border-left: 3px solid #38a169;
+}
+
+.card_blue {
+    background: #e8f0fe;
+    border-left: 3px solid #4a90e2;
+}
+
+.card_pink {
+    background: #fde8e8;
+    border-left: 3px solid #e53e3e;
+}
+
+.card_orange {
+    background: #fff3e0;
+    border-left: 3px solid #ed8936;
+}
+
+.cardTitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2d3748;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cardTime {
+    font-size: 11px;
+    color: #718096;
+}
+
+.cardDoctor {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    overflow: hidden;
+
+    svg {
+        display: block;
+    }
+}
+
+.doctorName {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2d3748;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doctorRole {
+    font-size: 10px;
+    color: #a0aec0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ─── Context menu ─── */
+.contextMenu {
+    position: fixed;
+    z-index: 100;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    padding: 6px 0;
+    min-width: 180px;
+    animation: fadeIn 0.12s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.menuItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 16px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    color: #2d3748;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s;
+
+    &:hover {
+        background: #f7fafc;
+    }
+}
+
+.menuItemDanger {
+    color: #e53e3e;
+
+    &:hover {
+        background: #fff5f5;
+    }
+}
