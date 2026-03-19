@@ -1,10 +1,18 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import scss from "./Register.module.scss";
+import { useSignUp } from "@/api/auth";
+import Cookies from "js-cookie";
+
+const ADMIN_SECRET_CODE = "ADMIN2024";
 
 const Register = () => {
-  const [role, setRole] = useState("admin");
+  const router = useRouter();
+  const { mutateAsync: signUp, isPending } = useSignUp();
+
+  const [role, setRole] = useState<"admin" | "doctor" | "reception">("admin");
   const [error, setError] = useState("");
 
   const [form, setForm] = useState({
@@ -18,63 +26,35 @@ const Register = () => {
     adminCode: "",
   });
 
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const validate = () => {
     const { fio, email, phone, password } = form;
 
-    if (!fio || !email || !phone || !password) {
+    if (!fio || !email || !phone || !password)
       return "Заполните все основные поля";
-    }
-
-    const fioRegex = /^[a-zA-Zа-яА-Я\s]+$/;
-    if (!fioRegex.test(fio)) {
+    if (!/^[a-zA-Zа-яА-Я\s]+$/.test(fio))
       return "ФИО должно содержать только буквы";
-    }
-
-    const emailRegex = /^\S+@\S+\.\S+$/;
-    if (!emailRegex.test(email)) {
-      return "Введите правильный email";
-    }
-
-    const phoneRegex = /^[0-9]+$/;
-    if (!phoneRegex.test(phone)) {
+    if (!/^\S+@\S+\.\S+$/.test(email)) return "Введите правильный email";
+    if (!/^[0-9]+$/.test(phone))
       return "Номер телефона должен содержать только цифры";
-    }
-
-    if (password.length < 6) {
-      return "Пароль должен быть минимум 6 символов";
-    }
-
-    if (role === "doctor") {
-      if (!form.specialization || !form.experience) {
-        return "Заполните поля врача";
-      }
-    }
-
-    if (role === "reception") {
-      if (!form.shift) {
-        return "Заполните смену";
-      }
-    }
-
+    if (password.length < 6) return "Пароль должен быть минимум 6 символов";
+    if (role === "doctor" && (!form.specialization || !form.experience))
+      return "Заполните поля врача";
+    if (role === "reception" && !form.shift) return "Заполните смену";
     if (role === "admin") {
-      if (!form.adminCode) {
-        return "Введите код администратора";
-      }
+      if (!form.adminCode) return "Введите код администратора";
+      if (form.adminCode !== ADMIN_SECRET_CODE)
+        return "Неверный код администратора";
     }
+
     return "";
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const errorMessage = validate();
-
     if (errorMessage) {
       setError(errorMessage);
       return;
@@ -82,36 +62,54 @@ const Register = () => {
 
     setError("");
 
-    alert("Регистрация успешна ✅");
+    try {
+      const roleMap = {
+        admin: "ADMIN",
+        doctor: "DOCTOR",
+        reception: "RECEPTIONIST",
+      } as const;
 
-    setForm({
-      fio: "",
-      email: "",
-      phone: "",
-      password: "",
-      specialization: "",
-      experience: "",
-      shift: "",
-      adminCode: "",
-    });
+      const res = await signUp({
+        email: form.email,
+        password: form.password,
+        name: form.fio,
+        phone: form.phone,
+        role: roleMap[role],
+        ...(role === "doctor" && {
+          speciality: form.specialization,
+          experience: Number(form.experience),
+        }),
+      });
 
-    setRole("admin");
+      if (res.success) {
+        Cookies.set("token", res.data.token, { expires: 7 });
+        localStorage.setItem("user", JSON.stringify(res.data.user));
+
+        const userRole = res.data.user.role;
+        if (userRole === "ADMIN") router.push("/admin");
+        else if (userRole === "DOCTOR") router.push("/doctor");
+        else if (userRole === "RECEPTIONIST") router.push("/receptionist");
+      }
+    } catch (err: any) {
+      setError(err?.response?.data?.message || "Ошибка при регистрации");
+    }
   };
 
   return (
     <div className="container">
       <div className={scss.wrapper}>
         <div className={scss.card}>
-          <h1>Войти в систему</h1>
+          <h1>Регистрация</h1>
+          <p className={scss.subtitle}>Создайте аккаунт для входа в систему</p>
 
           <div className={scss.form}>
-            <p>FIO</p>
+            <p>ФИО</p>
             <input
               name="fio"
               value={form.fio}
               onChange={handleChange}
               type="text"
-              placeholder="Введите FIO"
+              placeholder="Введите ФИО"
             />
 
             <p>Email</p>
@@ -164,8 +162,7 @@ const Register = () => {
                   type="text"
                   placeholder="Введите специализацию"
                 />
-
-                <p>Стаж</p>
+                <p>Стаж (лет)</p>
                 <input
                   name="experience"
                   value={form.experience}
@@ -194,34 +191,40 @@ const Register = () => {
 
           <div className={scss.role}>
             <p>Выберите роль</p>
-
             <div className={scss.roleItem}>
               <button
                 type="button"
                 className={role === "admin" ? scss.active : ""}
                 onClick={() => setRole("admin")}
-              ></button>
+              />
               <p>Администратор</p>
-
               <button
                 type="button"
                 className={role === "doctor" ? scss.active : ""}
                 onClick={() => setRole("doctor")}
-              ></button>
+              />
               <p>Врач</p>
-
               <button
                 type="button"
                 className={role === "reception" ? scss.active : ""}
                 onClick={() => setRole("reception")}
-              ></button>
+              />
               <p>Ресепшн</p>
             </div>
           </div>
 
-          <button onClick={handleSubmit} className={scss.registerBtn}>
-            Зарегистрироваться
+          <button
+            onClick={handleSubmit}
+            className={scss.registerBtn}
+            disabled={isPending}
+          >
+            {isPending ? "Загрузка..." : "Зарегистрироваться"}
           </button>
+
+          <p className={scss.loginLink}>
+            Уже есть аккаунт?{" "}
+            <span onClick={() => router.push("/login")}>Войти</span>
+          </p>
         </div>
 
         <Image
@@ -239,7 +242,7 @@ const Register = () => {
             работу, следите за расписанием и обеспечивайте лучший сервис
             пациентам.
           </p>
-          <button>регистрация</button>
+          <button onClick={() => router.push("/login")}>Войти</button>
         </div>
       </div>
     </div>

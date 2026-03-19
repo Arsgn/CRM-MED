@@ -1,14 +1,17 @@
 .Sidebar {
   width: 240px;
-  min-height: 100vh;
+  height: 92vh;
   background: #ffffff;
   border-right: 1px solid #e8e8e8;
   display: flex;
   flex-direction: column;
   padding: 24px 0;
   flex-shrink: 0;
+
   position: sticky;
   top: 0;
+  align-self: flex-start; 
+  overflow-y: auto;
 }
 
 .logo {

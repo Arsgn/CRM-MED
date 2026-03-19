@@ -5,8 +5,8 @@ import ClientRecords from "./sections/ClientRecords";
 import { Appointments } from "./sections/Appointments";
 import { Doctors } from "./sections/Doctors";
 import { Reports } from "./sections/Reports";
-import { Price } from "./sections/Price";
 import { Calendar } from "./sections/Calendar";
+import Price from "./sections/Price";
 
 type Section = "clients" | "calendar" | "appointments" | "doctors" | "reports" | "price";
 
