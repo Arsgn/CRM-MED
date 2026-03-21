@@ -20,6 +20,13 @@
     letter-spacing: -0.3px;
   }
 
+  .loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 15px;
+    color: #94a3b8;
+  }
+
   .list {
     display: flex;
     flex-direction: column;
@@ -74,9 +81,7 @@
       height: 28px;
       border-radius: 8px;
       flex-shrink: 0;
-      transition:
-        background 0.2s,
-        transform 0.25s;
+      transition: background 0.2s, transform 0.25s;
 
       svg {
         width: 14px;
@@ -93,10 +98,6 @@
       letter-spacing: 0.1px;
     }
 
-    .categoryEmoji {
-      font-size: 17px;
-    }
-
     &.open .icon {
       background: none;
 
@@ -110,9 +111,7 @@
   .services {
     overflow: hidden;
     max-height: 0;
-    transition:
-      max-height 0.36s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.28s;
+    transition: max-height 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s;
     opacity: 0;
 
     &.visible {

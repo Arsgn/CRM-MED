@@ -4,8 +4,8 @@ import { useSectionStore } from "@/store/useSectionStore";
 import Home from "./sections/Home";
 import { Analytics } from "./sections/Analytics";
 import { Appointments } from "./sections/Appointments";
-import { Price } from "./sections/Price";
 import { Calendar } from "./sections/Calendar";
+import Price from "./sections/Price";
 
 type Section = "home" | "analytics" | "appointments" | "calendar" | "price";
 

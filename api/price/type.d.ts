@@ -1,19 +1,18 @@
 namespace PRICE {
-    interface IPriceItem {
-        name: string;
-        price: string;
-    }
+  interface IService {
+    id: number;
+    name: string;
+    price: number;
+  }
 
-    interface IPrice {
-        id: number;
-        title: string;
-        items: IPriceItem[];
-        createdAt: string;
-        updatedAt: string;
-    }
+  interface ICategory {
+    id: number;
+    name: string;
+    services: IService[];
+  }
 
-    interface GetPricesRes {
-        success: boolean;
-        data: IPrice[];
-    }
+  interface GetPricesRes {
+    success: boolean;
+    data: ICategory[];
+  }
 }
