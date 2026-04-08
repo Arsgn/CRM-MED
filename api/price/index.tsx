@@ -5,8 +5,8 @@ const useGetPrices = () => {
   return useQuery<PRICE.GetPricesRes>({
     queryKey: ["prices"],
     queryFn: async () => {
-      const response = await api.get<PRICE.GetPricesRes>("/categories/get");
-      return response.data;
+      const res = await api.get<PRICE.GetPricesRes>("/categories/get");
+      return res.data;
     },
   });
 };

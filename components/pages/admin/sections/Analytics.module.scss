@@ -1,0 +1,165 @@
+.Analytics {
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 24px 0;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ── Stat cards ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    border: 0.5px solid #e2e8f0;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &.green  { background: #eaf3de; color: #3B6D11; }
+    &.red    { background: #fcebeb; color: #A32D2D; }
+    &.purple { background: #EEEDFE; color: #534AB7; }
+  }
+
+  .cardBody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cardLabel {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .cardValue {
+    font-size: 28px;
+    font-weight: 500;
+    color: #1e293b;
+
+    &.danger { color: #E24B4A; }
+  }
+
+  .periodSelect {
+    font-size: 12px;
+    border: 0.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 5px 10px;
+    background: #f8faff;
+    color: #64748b;
+    cursor: pointer;
+    outline: none;
+    align-self: flex-start;
+  }
+
+  /* ── Chart section ── */
+  .chartSection {
+    background: #fff;
+    border-radius: 16px;
+    border: 0.5px solid #e2e8f0;
+    padding: 24px 28px;
+  }
+
+  .chartHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .chartLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .chartTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  .chartPeriodLabel {
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .chartTotal {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .chartTotalSub {
+    font-size: 14px;
+    font-weight: 400;
+    color: #64748b;
+  }
+
+  .badges {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .badge {
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: #475569;
+    width: fit-content;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+
+  .legendItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #64748b;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    &.purple { background: #7F77DD; }
+    &.amber  { background: #EF9F27; }
+  }
+
+  .chartWrap {
+    width: 100%;
+    height: 240px;
+  }
+}

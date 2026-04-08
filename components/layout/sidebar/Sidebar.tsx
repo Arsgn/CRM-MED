@@ -37,7 +37,7 @@ const Sidebar = ({ links, profileHref }: ISidebarProps) => {
         </Link>
         <button className={scss.link}>
           <LogOut size={18} />
-          <span>Выйти</span>
+          <span>Выйти</span>/
         </button>
       </div>
     </aside>

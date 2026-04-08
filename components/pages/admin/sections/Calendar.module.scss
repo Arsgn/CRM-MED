@@ -1,0 +1,246 @@
+.Calendar {
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 24px 0;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+
+  .content {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 4px 32px rgba(30, 80, 180, 0.07);
+    padding: 28px 36px;
+    overflow: hidden;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .navBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #475569;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #2563eb;
+    }
+  }
+
+  /* ── Grid ── */
+  .gridWrap {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 70vh;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 60px repeat(7, 1fr);
+    min-width: 800px;
+  }
+
+  /* ── Time column ── */
+  .timeCol {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeCell {
+    height: 56px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 4px;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid #f1f5f9;
+    flex-shrink: 0;
+  }
+
+  /* ── Day column ── */
+  .dayCol {
+    border-left: 1px solid #f1f5f9;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dayHeader {
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 1px;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 2;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .dayNum {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1;
+  }
+
+  .dayName {
+    font-size: 10px;
+    color: #94a3b8;
+  }
+
+  /* ── Day body (hours + cards) ── */
+  .dayBody {
+    position: relative;
+    flex: 1;
+  }
+
+  .hourRow {
+    height: 56px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  /* ── Appointment card ── */
+  .apptCard {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    border-radius: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    z-index: 1;
+    overflow: hidden;
+    transition: opacity 0.15s;
+
+    &:hover { opacity: 0.9; }
+
+    &.green {
+      background: #f0fdf4;
+      border-left: 3px solid #22c55e;
+    }
+    &.blue {
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+    }
+    &.red {
+      background: #fff1f2;
+      border-left: 3px solid #f87171;
+    }
+  }
+
+  .apptTitle {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .apptTime {
+    font-size: 10px;
+    color: #64748b;
+    margin-bottom: 4px;
+  }
+
+  .apptDoctor {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .doctorName {
+    font-size: 10px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .doctorSpec {
+    font-size: 9px;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── Dropdown ── */
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(30, 80, 180, 0.13);
+    border: 1px solid #f1f5f9;
+    padding: 6px;
+    min-width: 170px;
+    z-index: 10;
+  }
+
+  .dropItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    background: none;
+    font-size: 13px;
+    color: #475569;
+    cursor: pointer;
+    border-radius: 8px;
+    font-family: inherit;
+    text-align: left;
+    transition: background 0.13s;
+
+    &:hover { background: #f1f5f9; color: #1e293b; }
+
+    &.danger {
+      color: #ef4444;
+      &:hover { background: #fff5f5; color: #dc2626; }
+    }
+  }
+}

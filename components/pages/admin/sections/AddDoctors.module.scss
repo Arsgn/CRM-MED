@@ -1,0 +1,151 @@
+/* AddDoctors.module.scss */
+
+/* ══════════════════════════════════
+   Страничный фон
+══════════════════════════════════ */
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #f5f7fb;
+  padding: 32px 16px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ══════════════════════════════════
+   Overlay модального окна
+══════════════════════════════════ */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+/* ══════════════════════════════════
+   Модальное окно
+══════════════════════════════════ */
+.modal {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 8px 32px rgba(30, 80, 180, 0.1);
+}
+
+.modalTitle {
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: #0f172a;
+  margin-bottom: 16px;
+}
+
+/* ══════════════════════════════════
+   Поля ввода
+══════════════════════════════════ */
+.inputField {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  background: #f1f5f9;
+  font-size: 14px;
+  outline: none;
+  color: #1e293b;
+  box-sizing: border-box;
+  transition: background 0.2s;
+}
+
+.inputField::placeholder {
+  color: #94a3b8;
+}
+
+.inputField:focus {
+  background: #e8f0fe;
+}
+
+/* ══════════════════════════════════
+   Файл input
+══════════════════════════════════ */
+.fileInput {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  font-size: 14px;
+  color: #94a3b8;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s;
+}
+
+.fileInput:hover {
+  background: #e8f0fe;
+}
+
+/* ══════════════════════════════════
+   Ошибки
+══════════════════════════════════ */
+.error {
+  color: #ef4444;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ══════════════════════════════════
+   Кнопки
+══════════════════════════════════ */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.button {
+  flex: 1;
+  padding: 12px 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.13s;
+  border: none;
+}
+
+.cancelButton {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.cancelButton:hover {
+  background: #e2e8f0;
+}
+
+.submitButton {
+  background: #2563eb;
+  color: #fff;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

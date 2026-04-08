@@ -1,155 +1,711 @@
 .Price {
-  background: #f7f9fc;
-  padding: 8px 0;
+  padding: 24px;
   font-family: "Nunito", "Segoe UI", sans-serif;
+  max-height: 90vh; 
+  overflow-y: auto;
 
-  .content {
-    max-width: 100%;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 4px 32px rgba(30, 80, 180, 0.08);
-    padding: 40px 48px 48px;
+  // ─── Header ──────────────────────────────────────────────────────────
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1e293b;
+    }
   }
 
-  .title {
-    font-size: 26px;
-    font-weight: 700;
-    color: #000000;
-    margin-bottom: 28px;
-    letter-spacing: -0.3px;
+  .addCategoryBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.18s,
+      transform 0.12s;
+    font-family: inherit;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    &:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
   }
+
+  // ─── List ─────────────────────────────────────────────────────────────
 
   .loading {
     text-align: center;
     padding: 40px;
-    font-size: 15px;
     color: #94a3b8;
+    font-size: 15px;
   }
 
   .list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    max-height: calc(100vh - 220px);
-    overflow-y: auto;
-    padding-right: 4px;
-
-    &::-webkit-scrollbar {
-      width: 5px;
-    }
-    &::-webkit-scrollbar-track {
-      background: #f0f5ff;
-      border-radius: 10px;
-    }
-    &::-webkit-scrollbar-thumb {
-      background: #2563eb55;
-      border-radius: 10px;
-    }
+    gap: 10px;
   }
 
-  .category {
-    border-bottom: none;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(30, 80, 180, 0.08);
-    background: #ffffff;
+  // ─── Category ─────────────────────────────────────────────────────────
 
-    &:last-child {
-      border-bottom: none;
-    }
+  .category {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(30, 80, 180, 0.08);
+    overflow: hidden;
   }
 
   .categoryHeader {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 4px;
+    gap: 10px;
+    padding: 14px 16px;
+    cursor: default;
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: none;
     cursor: pointer;
-    user-select: none;
-    transition: background 0.18s;
-    border-radius: 10px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    transition: background 0.15s;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      color: #64748b;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
     &:hover {
       background: #f0f5ff;
     }
 
-    .icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      flex-shrink: 0;
-      transition: background 0.2s, transform 0.25s;
-
-      svg {
-        width: 14px;
-        height: 14px;
-        color: #000000;
-        transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-    }
-
-    .categoryName {
-      font-size: 15px;
-      font-weight: 700;
-      color: #1e293b;
-      letter-spacing: 0.1px;
-    }
-
-    &.open .icon {
-      background: none;
-
-      svg {
-        color: #000000;
-        transform: rotate(90deg);
-      }
+    &.open svg {
+      transform: rotate(90deg);
     }
   }
 
-  .services {
-    overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.36s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s;
-    opacity: 0;
+  .categoryName {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+    user-select: none;
 
-    &.visible {
+    &:hover {
+      color: #2563eb;
+    }
+  }
+
+  // .badge {
+  //   font-size: 12px;
+  //   font-weight: 600;
+  //   color: #64748b;
+  //   background: #f1f5f9;
+  //   border-radius: 20px;
+  //   padding: 2px 10px;
+  //   flex-shrink: 0;
+  // }
+
+  // ─── Dots dropdown ────────────────────────────────────────────────────
+
+  .dropdown {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .dotsBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #000000;
+
+    @media (max-width: 768px) {
       opacity: 1;
     }
+
+    &:hover {
+      background: #f1f5f9;
+      color: #475569;
+    }
+  }
+
+  .dropdownMenu {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 8px);
+    transform: translateY(-50%);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+    border: 1px solid #f1f5f9;
+    z-index: 100;
+    padding: 6px;
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    animation: dropIn 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes dropIn {
+    from {
+      opacity: 0;
+      transform: translateY(-50%) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-50%) scale(1);
+    }
+  }
+
+  .dropdownItem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.13s;
+
+    &:hover {
+      background: #f8fafc;
+    }
+  }
+
+  .dropdownItemDanger {
+    &:hover {
+      background: #fef2f2;
+    }
+  }
+
+  .dropdownDivider {
+    width: 1px;
+    height: 20px;
+    background: #e2e8f0;
+    align-self: center;
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+
+  .dropdownIconAdd,
+  .dropdownIconEdit,
+  .dropdownIconDelete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .dropdownIconAdd {
+    color: #2563eb;
+  }
+  .dropdownIconEdit {
+    color: #16a34a;
+  }
+  .dropdownIconDelete {
+    color: #dc2626;
+  }
+
+  // ─── Buttons (for service rows) ────────────────────────────────────────
+
+  .editBtn,
+  .deleteBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      transform 0.12s;
+    flex-shrink: 0;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    &:active {
+      transform: scale(0.93);
+    }
+  }
+
+  .editBtn {
+    background: #f0fdf4;
+    color: #16a34a;
+    &:hover {
+      background: #dcfce7;
+    }
+  }
+
+  .deleteBtn {
+    background: #fef2f2;
+    color: #dc2626;
+    &:hover {
+      background: #fee2e2;
+    }
+  }
+
+  // ─── Services ──────────────────────────────────────────────────────────
+
+  .services {
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .emptyServices {
+    padding: 14px 16px 14px 56px;
+    font-size: 13px;
+    color: #94a3b8;
+    font-style: italic;
   }
 
   .serviceRow {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 4px 11px 44px;
+    padding: 12px 16px 12px 56px;
     border-bottom: 1px dashed #e8eef6;
     transition: background 0.15s;
 
     &:last-child {
       border-bottom: none;
-      margin-bottom: 10px;
     }
 
     &:hover {
       background: #f8fbff;
-      border-radius: 8px;
+
+      .editBtn,
+      .deleteBtn {
+        opacity: 1;
+      }
     }
 
-    .serviceName {
-      font-size: 14px;
-      color: #475569;
-      font-weight: 500;
-    }
+    .editBtn,
+    .deleteBtn {
+      opacity: 0;
+      transition:
+        opacity 0.18s,
+        background 0.15s,
+        transform 0.12s;
 
-    .servicePrice {
-      font-size: 14px;
+      @media (max-width: 768px) {
+        opacity: 1;
+      }
+    }
+  }
+
+  .serviceName {
+    font-size: 14px;
+    color: #475569;
+    font-weight: 500;
+    flex: 1;
+  }
+
+  .serviceRight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .servicePrice {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+    background: #f0f5ff;
+    border-radius: 20px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+
+  // ─── Overlay ───────────────────────────────────────────────────────────
+
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: fadeIn 0.18s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  // ─── Modal ─────────────────────────────────────────────────────────────
+
+  .modal {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    width: 100%;
+    max-width: 440px;
+    animation: slideUp 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #f1f5f9;
+
+    h3 {
+      font-size: 17px;
       font-weight: 700;
-      color: #00000075;
-      white-space: nowrap;
-      padding: 4px 12px;
-      border-radius: 20px;
+      color: #1e293b;
+    }
+  }
+
+  .closeBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    color: #64748b;
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    &:hover {
+      background: #e2e8f0;
+    }
+  }
+
+  .modalBody {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  // ─── Field ─────────────────────────────────────────────────────────────
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    input {
+      padding: 10px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #1e293b;
+      outline: none;
+      transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+      font-family: inherit;
+
+      &:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      &::placeholder {
+        color: #c4cdd8;
+      }
+    }
+  }
+
+  // ─── Services block inside addCategory modal ──────────────────────────
+
+  .servicesBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .servicesBlockHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+  }
+
+  .servicesEmpty {
+    font-size: 12px;
+    color: #94a3b8;
+    font-style: italic;
+    padding: 4px 0;
+  }
+
+  .addRowBtn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: #eff6ff;
+    color: #2563eb;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover {
+      background: #dbeafe;
+    }
+  }
+
+  .serviceInputRow {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    input {
+      padding: 8px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #1e293b;
+      outline: none;
+      font-family: inherit;
+      transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+
+      &:first-child {
+        flex: 1;
+      }
+      &:nth-child(2) {
+        width: 100px;
+      }
+
+      &:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      &::placeholder {
+        color: #c4cdd8;
+      }
+    }
+  }
+
+  .removeRowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: none;
+    background: #fef2f2;
+    color: #dc2626;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    &:hover {
+      background: #fee2e2;
+    }
+  }
+
+  // ─── Danger / Error ────────────────────────────────────────────────────
+
+  .dangerText {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.6;
+
+    b {
+      color: #1e293b;
+    }
+  }
+
+  .error {
+    font-size: 13px;
+    color: #dc2626;
+    background: #fef2f2;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: -4px;
+  }
+
+  // ─── Modal Footer ──────────────────────────────────────────────────────
+
+  .modalFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px 20px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  .cancelBtn {
+    padding: 10px 20px;
+    border: 1.5px solid #e2e8f0;
+    background: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+    font-family: inherit;
+
+    &:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .submitBtn {
+    padding: 10px 20px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.18s,
+      transform 0.12s;
+    font-family: inherit;
+
+    &:hover {
+      background: #1d4ed8;
+    }
+    &:active {
+      transform: scale(0.97);
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .dangerBtn {
+    padding: 10px 20px;
+    background: #dc2626;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.18s,
+      transform 0.12s;
+    font-family: inherit;
+
+    &:hover {
+      background: #b91c1c;
+    }
+    &:active {
+      transform: scale(0.97);
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
     }
   }
 }

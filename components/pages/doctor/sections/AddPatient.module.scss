@@ -325,3 +325,21 @@
         }
     }
 }
+
+
+// добавь в конец .AddPatient { ... }
+
+.loading,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.error {
+  color: #ef4444;
+}

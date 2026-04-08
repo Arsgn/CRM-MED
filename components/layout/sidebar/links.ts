@@ -2,9 +2,10 @@ import { Home, CalendarDays, ClipboardList, Users, FileText, DollarSign, LayoutD
 import { ISidebarLink } from "./types";
 
 export const adminLinks: ISidebarLink[] = [
-  { href: "/admin", section: "home", label: "Рабочий стол", icon: LayoutDashboard },
+  { href: "/admin/clients", section: "clients", label: "Записи клиентов", icon: ClipboardList },
   { href: "/admin/analytics", section: "analytics", label: "Аналитика", icon: BarChart2 },
-  { href: "/admin/appointments", section: "appointments", label: "Записи врачей", icon: ClipboardList },
+  { href: "/admin/doctors", section: "doctors", label: "Список врачей", icon: Users },
+  { href: "/admin/appointments", section: "appointments", label: "Записи врачей", icon: FileText },
   { href: "/admin/calendar", section: "calendar", label: "Управление календарем", icon: CalendarDays },
   { href: "/admin/price", section: "price", label: "Прайс лист", icon: DollarSign },
 ];

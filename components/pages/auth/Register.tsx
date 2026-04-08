@@ -38,8 +38,8 @@ const Register = () => {
     if (!/^[a-zA-Zа-яА-Я\s]+$/.test(fio))
       return "ФИО должно содержать только буквы";
     if (!/^\S+@\S+\.\S+$/.test(email)) return "Введите правильный email";
-    if (!/^[0-9]+$/.test(phone))
-      return "Номер телефона должен содержать только цифры";
+    if (!/^\+?[0-9\s]+$/.test(phone))
+      return "Введите корректный номер телефона";
     if (password.length < 6) return "Пароль должен быть минимум 6 символов";
     if (role === "doctor" && (!form.specialization || !form.experience))
       return "Заполните поля врача";
