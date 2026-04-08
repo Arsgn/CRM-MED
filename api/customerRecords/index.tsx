@@ -1,11 +1,12 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "..";
+import { api } from "../categories";
 
 const useGetPatients = () =>
   useQuery<CUSTOMER_RECORDS.GetPatientsRes>({
     queryKey: ["patients"],
     queryFn: async () => {
-      const response = await api.get<CUSTOMER_RECORDS.GetPatientsRes>("/patients/get");
+      const response =
+        await api.get<CUSTOMER_RECORDS.GetPatientsRes>("/patients/get");
       return response.data;
     },
   });
@@ -14,7 +15,9 @@ const useGetPatient = (id: number) =>
   useQuery<CUSTOMER_RECORDS.GetPatientRes>({
     queryKey: ["patients", id],
     queryFn: async () => {
-      const response = await api.get<CUSTOMER_RECORDS.GetPatientRes>(`/patients/get/${id}`);
+      const response = await api.get<CUSTOMER_RECORDS.GetPatientRes>(
+        `/patients/get/${id}`,
+      );
       return response.data;
     },
     enabled: !!id,
@@ -37,7 +40,9 @@ const useDeletePatient = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (id: number) => {
-      const response = await api.delete<CUSTOMER_RECORDS.DeletePatientRes>(`/patients/delete/${id}`);
+      const response = await api.delete<CUSTOMER_RECORDS.DeletePatientRes>(
+        `/patients/delete/${id}`,
+      );
       return response.data;
     },
     onSuccess: () => {
@@ -47,4 +52,3 @@ const useDeletePatient = () => {
 };
 
 export { useGetPatients, useGetPatient, useCreatePatient, useDeletePatient };
-

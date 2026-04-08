@@ -10,7 +10,8 @@ import { useCreateAppointment } from "@/api/appointments";
 interface IDoctor {
   id: number;
   name: string;
-  doctorProfile: { speciality: string; cabinet: string | null } | null;
+  speciality: string;
+  cabinet: string | null;
 }
 
 interface IFormData {
@@ -89,9 +90,8 @@ const Step1: FC<{ onNext: (data: IFormData) => void; onBack: () => void }> = ({
     if (!selectedCategory) return;
 
     const matchedDoctor = doctors.find((d) => {
-      if (!d.doctorProfile?.speciality) return false;
-      // Сравниваем название отделения и специализацию врача по регистру и без пробелов
-      return d.doctorProfile.speciality
+      if (!d.speciality) return false;
+      return d.speciality
         .toLowerCase()
         .includes(selectedCategory.name.toLowerCase());
     });
@@ -204,8 +204,8 @@ const Step1: FC<{ onNext: (data: IFormData) => void; onBack: () => void }> = ({
             value={
               selectedDoctor
                 ? `${selectedDoctor.name}${
-                    selectedDoctor.doctorProfile?.cabinet
-                      ? ` — каб. ${selectedDoctor.doctorProfile.cabinet}`
+                    selectedDoctor.cabinet
+                      ? ` — каб. ${selectedDoctor.cabinet}`
                       : ""
                   }`
                 : form.categoryId
@@ -265,8 +265,8 @@ const Step1: FC<{ onNext: (data: IFormData) => void; onBack: () => void }> = ({
           <input
             className={scss.input}
             value={
-              selectedDoctor?.doctorProfile?.cabinet
-                ? `${selectedDoctor.doctorProfile.cabinet} кабинет`
+              selectedDoctor?.cabinet
+                ? `${selectedDoctor.cabinet} кабинет`
                 : "—"
             }
             readOnly
@@ -297,7 +297,7 @@ const Step1: FC<{ onNext: (data: IFormData) => void; onBack: () => void }> = ({
                 key={s.value}
                 type="button"
                 className={`${scss.statusBtn} ${form.status === s.value ? scss.active : ""}`}
-                onClick={() =>  
+                onClick={() =>
                   setForm((prev) => ({ ...prev, status: s.value }))
                 }
               >
@@ -390,8 +390,8 @@ const Step2: FC<{ data: IFormData; onBack: () => void }> = ({
           <span className={scss.payLabel}>Врач</span>
           <span className={scss.payValue}>
             {selectedDoctor?.name}
-            {selectedDoctor?.doctorProfile?.cabinet
-              ? ` ${selectedDoctor.doctorProfile.cabinet}- кабинет`
+            {selectedDoctor?.cabinet
+              ? ` ${selectedDoctor.cabinet}- кабинет`
               : ""}
           </span>
         </div>
